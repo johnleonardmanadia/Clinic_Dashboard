@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCheck - Drug Test & Queue Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="login-container" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="clinic-logo">🩺</div>
+                <h2>MedCheck Laboratories</h2>
+                <p>Clinic Administration Portal</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter admin username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            <div class="login-footer">
+                <p>Demo Credentials: <code>admin</code> / <code>admin123</code></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="app-wrapper hidden">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-logo">🩺</span>
+                <span class="brand-name">MedCheck</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="dashboard-section">
+                    <span class="menu-icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="menu-item" data-target="appointments-section">
+                    <span class="menu-icon">📅</span> Appointments
+                </a>
+                <a href="#" class="menu-item" data-target="queue-section">
+                    <span class="menu-icon">👥</span> Queue Management
+                </a>
+                <a href="#" class="menu-item" data-target="results-section">
+                    <span class="menu-icon">🔍</span> Results Tracking
+                </a>
+                <hr class="menu-divider">
+                <a href="#" class="menu-item text-danger" id="logout-btn">
+                    <span class="menu-icon">🚪</span> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="section-title">Dashboard Overview</h1>
+                <div class="user-profile">
+                    <span class="user-avatar">👨‍⚕️</span>
+                    <span class="user-name">Dr. Alexander (Admin)</span>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <section id="dashboard-section" class="view-section">
+                    <div class="metrics-grid">
+                        <div class="metric-card card-blue">
+                            <div class="metric-info">
+                                <h3>Total Appointments</h3>
+                                <p id="metric-total">0</p>
+                            </div>
+                            <div class="metric-icon">📋</div>
+                        </div>
+                        <div class="metric-card card-amber">
+                            <div class="metric-info">
+                                <h3>Waiting Clients</h3>
+                                <p id="metric-waiting">0</p>
+                            </div>
+                            <div class="metric-icon">⏳</div>
+                        </div>
+                        <div class="metric-card card-indigo">
+                            <div class="metric-info">
+                                <h3>Completed Tests</h3>
+                                <p id="metric-completed">0</p>
+                            </div>
+                            <div class="metric-icon">🧪</div>
+                        </div>
+                        <div class="metric-card card-green">
+                            <div class="metric-info">
+                                <h3>Released Results</h3>
+                                <p id="metric-released">0</p>
+                            </div>
+                            <div class="metric-icon">✅</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-layout-grid">
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>Recent Registrations</h2>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="recent-appointments-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ref Number</th>
+                                            <th>Client Name</th>
+                                            <th>Purpose</th>
+                                            <th>Queue No</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="appointments-section" class="view-section hidden">
+                    <div class="appointment-grid">
+                        <div class="form-card">
+                            <h2>Book New Drug Test Appointment</h2>
+                            <form id="appointment-form" onsubmit="handleCreateAppointment(event)">
+                                <div class="form-group">
+                                    <label for="client-name">Full Name</label>
+                                    <input type="text" id="client-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="client-contact">Contact Number</label>
+                                    <input type="tel" id="client-contact" placeholder="09123456789" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="test-purpose">Purpose of Drug Test</label>
+                                    <select id="test-purpose" required>
+                                        <option value="">-- Select Purpose --</option>
+                                        <option value="Pre-employment">Pre-employment Requirement</option>
+                                        <option value="Driver's License">Driver's License Renewal</option>
+                                        <option value="Mandatory School Check">Mandatory School Screening</option>
+                                        <option value="Random Company Audit">Random Corporate Testing</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="appointment-date">Date</label>
+                                        <input type="date" id="appointment-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="appointment-time">Time</label>
+                                        <input type="time" id="appointment-time" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Submit & Generate Queue</button>
+                            </form>
+                        </div>
+
+                        <div class="table-container">
+                            <div class="table-header">
+                                <h2>All Scheduled Appointments</h2>
+                            </div>
+                            <div class="table-responsive">
+                                <table id="all-appointments-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ref Code</th>
+                                            <th>Name</th>
+                                            <th>Purpose</th>
+                                            <th>Schedule</th>
+                                            <th>Queue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="queue-section" class="view-section hidden">
+                    <div class="queue-display-board">
+                        <div class="queue-monitor current-monitor">
+                            <h3>NOW SERVING</h3>
+                            <div id="current-queue-display" class="queue-number">--</div>
+                            <p id="current-client-name">No Active Patient</p>
+                        </div>
+                        <div class="queue-monitor next-monitor">
+                            <h3>NEXT UP</h3>
+                            <div id="next-queue-display" class="queue-number-sub">--</div>
+                            <p id="next-client-name">Queue Empty</p>
+                        </div>
+                        <div class="queue-controls">
+                            <h3>Queue Operations</h3>
+                            <div class="control-buttons">
+                                <button onclick="advanceQueue()" class="btn btn-indigo btn-block">
+                                    ⏭️ Call Next Client
+                                </button>
+                                <button onclick="completeCurrentTest()" class="btn btn-success btn-block">
+                                    🧪 Complete Test & Send to Lab
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container mt-4">
+                        <div class="table-header">
+                            <h2>Waiting Queue Lineup</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="waiting-queue-table">
+                                <thead>
+                                    <tr>
+                                        <th>Queue No</th>
+                                        <th>Ref Number</th>
+                                        <th>Client Name</th>
+                                        <th>Purpose</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                    <tbody>
+                                        </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="results-section" class="view-section hidden">
+                    <div class="search-module-wrapper">
+                        <h2>Client Diagnostic Tracker</h2>
+                        <p>Search via generated Reference Number to view current operational lab tracking status or to change status outputs.</p>
+                        <div class="search-bar-flex">
+                            <input type="text" id="search-ref-input" placeholder="Enter Ref Number (e.g., REF-1001)">
+                            <button onclick="handleSearchRecords()" class="btn btn-primary">Search Record</button>
+                            <button onclick="clearSearch()" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </div>
+
+                    <div id="search-result-card" class="result-display-card hidden">
+                        <div class="result-card-header">
+                            <h3>Diagnostic Record Match Found</h3>
+                            <span id="result-badge" class="badge">Pending</span>
+                        </div>
+                        <div class="result-card-body">
+                            <div class="result-data-grid">
+                                <div><strong>Reference Code:</strong> <span id="res-ref"></span></div>
+                                <div><strong>Queue Position:</strong> <span id="res-queue"></span></div>
+                                <div><strong>Full Name:</strong> <span id="res-name"></span></div>
+                                <div><strong>Contact:</strong> <span id="res-contact"></span></div>
+                                <div><strong>Classification:</strong> <span id="res-purpose"></span></div>
+                                <div><strong>Registered Timestamp:</strong> <span id="res-time"></span></div>
+                            </div>
+                            
+                            <hr class="card-divider">
+                            
+                            <div class="result-actions-panel">
+                                <label for="update-status-select"><strong>Modify Lab Tracking Status:</strong></label>
+                                <div class="inline-action-flex">
+                                    <select id="update-status-select">
+                                        <option value="Pending">Pending</option>
+                                        <option value="Processing">Processing Lab Verification</option>
+                                        <option value="Released">Released (Final Output)</option>
+                                    </select>
+                                    <button onclick="updateRecordStatus()" class="btn btn-success">Apply Status Change</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container mt-4">
+                        <div class="table-header">
+                            <h2>Global Diagnostics Log Masterlist</h2>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="global-results-table">
+                                <thead>
+                                    <tr>
+                                        <th>Ref Number</th>
+                                        <th>Client Name</th>
+                                        <th>Purpose</th>
+                                        <th>Lab Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
